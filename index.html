@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyCast | Modern Weather Pro</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Animation Libraries -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+    <div id="app-bg-anim" class="bg-overlay"></div>
+    
+    <main class="container">
+        <!-- Header & Search -->
+        <header data-aos="fade-down">
+            <div class="logo">
+                <i class="fas fa-wind"></i> Sky<span>Cast</span>
+            </div>
+            <div class="search-wrapper">
+                <div class="input-group">
+                    <input type="text" id="city-input" placeholder="Search city..." autocomplete="off">
+                    <button id="search-btn"><i class="fas fa-search"></i></button>
+                    <div id="autocomplete-list" class="autocomplete-items"></div>
+                </div>
+            </div>
+            <div class="controls">
+                <button id="unit-toggle" title="Toggle °C/°F">°C</button>
+                <button id="theme-toggle" title="Toggle Dark/Light Mode"><i class="fas fa-moon"></i></button>
+                <button id="geo-btn" title="Current Location"><i class="fas fa-location-crosshairs"></i></button>
+            </div>
+        </header>
+
+        <!-- Main Weather Card -->
+        <section class="main-display" id="main-weather">
+            <div class="glass-card main-card" data-aos="zoom-in">
+                <div class="loader-skeleton" id="main-loader"></div>
+                <div class="weather-info hidden" id="weather-content">
+                    <div class="main-left">
+                        <h1 id="city-name">Loading...</h1>
+                        <p id="current-date">Monday, 12 Oct</p>
+                        <div class="temp-display">
+                            <span id="main-temp">--</span><span class="unit">°</span>
+                        </div>
+                        <p id="weather-desc">Clear Sky</p>
+                    </div>
+                    <div class="main-right">
+                        <div id="lottie-container"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Details Grid -->
+            <div class="details-grid" data-aos="fade-up">
+                <div class="glass-card detail-item">
+                    <i class="fas fa-temperature-high"></i>
+                    <div><span>Feels Like</span><p id="feels-like">--°</p></div>
+                </div>
+                <div class="glass-card detail-item">
+                    <i class="fas fa-droplet"></i>
+                    <div><span>Humidity</span><p id="humidity">--%</p></div>
+                </div>
+                <div class="glass-card detail-item">
+                    <i class="fas fa-wind"></i>
+                    <div><span>Wind Speed</span><p id="wind-speed">-- km/h</p></div>
+                </div>
+                <div class="glass-card detail-item">
+                    <i class="fas fa-sun"></i>
+                    <div><span>Sunrise</span><p id="sunrise">--:--</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5-Day Forecast -->
+        <section class="forecast-section">
+            <h2 data-aos="fade-right">5-Day Forecast</h2>
+            <div class="forecast-container" id="forecast-grid">
+                <!-- Forecast cards injected by JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Offline Notification -->
+    <div id="offline-ui" class="hidden">
+        <i class="fas fa-plug-circle-xmark"></i>
+        <p>You are offline. Please check your connection.</p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+ 
